@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATLAS — Editorial Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,60..100,400..900;1,60..100,400..900&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-900: #0a0a0b;
+            --slate-800: #141416;
+            --slate-700: #1d1d20;
+            --slate-600: #2a2a2e;
+            --slate-text: #d1d1d1;
+            --slate-muted: #626268;
+            --accent: #e4e4e7;
+            --ease-monolith: cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--slate-900);
+        }
+
+        body {
+            background-color: var(--slate-900);
+            color: var(--slate-text);
+            font-family: 'Instrument Sans', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            overflow-y: scroll;
+        }
+
+        /* Material Texture Overlay */
+        .strata-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Layout Systems */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--slate-muted);
+        }
+
+        /* Header / Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--slate-700);
+        }
+
+        .atlas-logo {
+            font-weight: 800;
+            font-size: clamp(8rem, 20vw, 24rem);
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            color: var(--accent);
+            margin-left: -0.5rem;
+            animation: revealUp 1.4s var(--ease-monolith);
+        }
+
+        .hero-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: flex-end;
+            gap: 2rem;
+        }
+
+        .mission-statement {
+            font-size: 1.25rem;
+            font-weight: 400;
+            max-width: 400px;
+            color: var(--slate-text);
+        }
+
+        /* Stratified Grid / Index */
+        .strata-index {
+            padding: 8rem 0;
+        }
+
+        .strata-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 300px 150px;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--slate-700);
+            align-items: center;
+            transition: background 0.4s var(--ease-monolith);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strata-row:hover {
+            background: var(--slate-800);
+        }
+
+        .strata-row h3 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: var(--accent);
+            transition: transform 0.4s var(--ease-monolith);
+        }
+
+        .strata-row:hover h3 {
+            transform: translateX(1rem);
+        }
+
+        /* Featured Block (Monolith) */
+        .featured-article {
+            margin: 4rem 0;
+            background: var(--slate-800);
+            height: 80vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5);
+        }
+
+        .featured-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: grayscale(1) contrast(1.1);
+            transition: transform 1.2s var(--ease-monolith);
+        }
+
+        .featured-article:hover .featured-image {
+            transform: scale(1.05);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            padding: 4rem;
+            width: 100%;
+            background: linear-gradient(to top, var(--slate-900), transparent);
+        }
+
+        .featured-title {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+
+        /* Reading Rhythm */
+        .reading-preview {
+            max-width: 800px;
+            margin: 12rem auto;
+            position: relative;
+        }
+
+        .reading-preview::before {
+            content: "";
+            position: absolute;
+            left: -120px;
+            top: 0;
+            width: 1px;
+            height: 100%;
+            background: var(--slate-700);
+        }
+
+        .reading-preview p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--slate-text);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s var(--ease-monolith);
+        }
+
+        .reading-preview p.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reading-preview .drop-cap {
+            float: left;
+            font-size: 5rem;
+            line-height: 0.8;
+            padding-right: 1rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 8rem 0 4rem 0;
+            border-top: 1px solid var(--slate-700);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-link {
+            font-size: 2rem;
+            color: var(--accent);
+            text-decoration: none;
+            display: block;
+            margin-top: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-link:hover {
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes revealUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--ease-monolith);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 0 2rem; }
+            .hero-footer { grid-template-columns: 1fr; }
+            .strata-row { grid-template-columns: 1fr 1fr; }
+            .featured-title { font-size: 3rem; }
+            .strata-row span:nth-child(3), .strata-row span:nth-child(4) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="strata-texture"></div>
+
+    <main class="container">
+        
+        <header>
+            <div class="atlas-logo">ATLAS</div>
+            <div class="hero-footer">
+                <div class="mission-statement reveal">
+                    A digital archive for long-form synthesis. We structure cultural research through the lens of tectonic permanence.
+                </div>
+                <div class="mono reveal" style="transition-delay: 0.1s;">
+                    Volume 01<br>
+                    Est. 2024
+                </div>
+                <div class="mono reveal" style="transition-delay: 0.2s; text-align: right;">
+                    Scroll to explore<br>
+                    the strata
+                </div>
+            </div>
+        </header>
+
+        <section class="strata-index">
+            <div class="mono" style="margin-bottom: 2rem;">Archive Index / Categorized</div>
+            
+            <div class="strata-row reveal">
+                <span class="mono">001</span>
+                <h3>The Architecture of Silence</h3>
+                <span class="mono">Aesthetics</span>
+                <span class="mono">12.04.24</span>
+            </div>
+
+            <div class="strata-row reveal">
+                <span class="mono">002</span>
+                <h3>Monolithic Logic in UX</h3>
+                <span class="mono">Systems</span>
+                <span class="mono">11.28.24</span>
+            </div>
+
+            <div class="strata-row reveal">
+                <span class="mono">003</span>
+                <h3>Subterranean Archives</h3>
+                <span class="mono">Curation</span>
+                <span class="mono">11.15.24</span>
+            </div>
+
+            <div class="strata-row reveal">
+                <span class="mono">004</span>
+                <h3>Digital Permanence</h3>
+                <span class="mono">Theory</span>
+                <span class="mono">10.02.24</span>
+            </div>
+        </section>
+
+        <section class="featured-article reveal">
+            <img src="https://images.unsplash.com/photo-1449156003053-c3065063f1b7?auto=format&fit=crop&q=80&w=2000" class="featured-image" alt="Slate Texture">
+            <div class="featured-content">
+                <div class="mono" style="color: var(--accent); margin-bottom: 1rem;">Featured Essay</div>
+                <h2 class="featured-title">Stratification: A Method for Information Density</h2>
+                <div class="mono">Read Full Analysis →</div>
+            </div>
+        </section>
+
+        <article class="reading-preview">
+            <div class="mono" style="margin-bottom: 4rem;">Reading Preview</div>
+            <p><span class="drop-cap">W</span>e have entered an era of ephemeral data. The digital landscape is built on sand, shifting with every algorithm. ATLAS proposes a return to the monolith—a structure of content that feels heavy, intentional, and layered. We call this Monolithic Slate Stratification.</p>
+            <p>By treating digital information as geological strata, we allow for hierarchy that isn't just visual, but conceptual. Each layer provides context to the one above it. This is not just a library; it is an excavation of ideas, preserved in the high-fidelity of modern typography and grid systems.</p>
+            <p>Intelligence requires space. Reflection requires rhythm. The following research explores how we might build digital artifacts that outlast the news cycle, creating a culture of deep reading and structured thought.</p>
+        </article>
+
+        <footer>
+            <div class="footer-grid">
+                <div>
+                    <div class="mono">Inquiries</div>
+                    <a href="#" class="contact-link">editorial@atlas.archive</a>
+                    <a href="#" class="contact-link">submissions.open</a>
+                </div>
+                <div>
+                    <div class="mono">Navigation</div>
+                    <p style="margin-top: 1rem;">Archive<br>System<br>About<br>Legal</p>
+                </div>
+                <div>
+                    <div class="mono">Social</div>
+                    <p style="margin-top: 1rem;">X.com<br>Are.na<br>Read.cv</p>
+                </div>
+            </div>
+            <div class="mono" style="margin-top: 8rem; opacity: 0.3;">
+                © 2024 ATLAS Research Platform. All Rights Reserved.
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Simple Intersection Observer for scroll reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.tagName === 'P') {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reading-preview p').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on featured image
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const featured = document.querySelector('.featured-image');
+            const rect = featured.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                const move = (scrolled - rect.top) * 0.05;
+                featured.style.transform = `scale(1.1) translateY(${move}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

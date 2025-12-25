@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auralis — Boutique Consulting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@300;400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --graphite: #242424;
+            --off-white: #F8F7F4;
+            --muted-slate: #5E6266;
+            --border-color: rgba(36, 36, 36, 0.12);
+            --transition-primary: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Instrument Sans', sans-serif;
+            --serif: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--graphite);
+            color: var(--off-white);
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--graphite);
+            font-family: var(--sans);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* Materiality: Graphite Slabs & Alignment */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        header {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--muted-slate);
+            margin-left: 2.5rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition-primary);
+        }
+
+        nav a:hover {
+            color: var(--graphite);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 8rem 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-title {
+            grid-column: 1 / span 9;
+            font-size: clamp(3rem, 10vw, 8.5rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-sub {
+            grid-column: 8 / span 5;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.75rem;
+            color: var(--muted-slate);
+            line-height: 1.3;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+
+        .section-label {
+            grid-column: 1 / span 12;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--muted-slate);
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .service-item {
+            grid-column: span 4;
+            border-left: 1px solid var(--border-color);
+            padding: 0 0 4rem 2rem;
+            transition: var(--transition-primary);
+        }
+
+        .service-item:hover {
+            border-left: 1px solid var(--graphite);
+        }
+
+        .service-num {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 2rem;
+            color: var(--muted-slate);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .service-desc {
+            font-size: 1rem;
+            color: var(--muted-slate);
+            max-width: 280px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: var(--graphite);
+            color: var(--off-white);
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            margin: 0 calc(-1 * (100vw - 100%) / 2);
+            padding-left: calc((100vw - 1440px) / 2 + 4rem);
+            padding-right: calc((100vw - 1440px) / 2 + 4rem);
+        }
+
+        .about-content {
+            grid-column: 1 / span 7;
+        }
+
+        .about-text {
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+
+        .about-stats {
+            grid-column: 9 / span 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 2rem;
+        }
+
+        .stat-box {
+            border-top: 1px solid rgba(250, 250, 250, 0.1);
+            padding-top: 1rem;
+        }
+
+        .stat-val {
+            font-family: var(--mono);
+            font-size: 1.25rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .client-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 2rem;
+        }
+
+        .client-name {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            opacity: 0.3;
+            transition: var(--transition-primary);
+            cursor: default;
+        }
+
+        .client-name:hover {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .contact-cta {
+            grid-column: 1 / span 6;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--graphite);
+            position: relative;
+        }
+
+        .contact-cta::after {
+            content: '→';
+            margin-left: 1rem;
+            font-family: var(--sans);
+        }
+
+        .contact-info {
+            grid-column: 9 / span 4;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            justify-content: center;
+        }
+
+        footer {
+            padding: 4rem 0;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--muted-slate);
+            text-transform: uppercase;
+        }
+
+        /* Motion Reveals */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-primary);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 0 2rem; }
+            .hero-title { font-size: 5rem; }
+            .hero-sub { grid-column: 1 / span 12; margin-top: 2rem; }
+            .service-item { grid-column: span 12; }
+            .about-content, .about-stats { grid-column: span 12; }
+            .client-grid { flex-wrap: wrap; gap: 2rem; }
+            .contact-cta { grid-column: span 12; font-size: 2.5rem; }
+            .contact-info { grid-column: span 12; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Auralis</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#about">Foundry</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1 class="hero-title">Precision<br>Alignment.</h1>
+            <p class="hero-sub">Providing the monolithic stability required for international strategy and boutique commercial growth.</p>
+        </section>
+
+        <section id="services" class="services">
+            <div class="section-label">Capabilities</div>
+            <div class="service-item reveal">
+                <span class="service-num">01 / MARKET ARCHITECTURE</span>
+                <h3 class="service-title">Structural Audit</h3>
+                <p class="service-desc">Refining institutional frameworks to remove friction and operational ambiguity.</p>
+            </div>
+            <div class="service-item reveal">
+                <span class="service-num">02 / CAPITAL ALIGNMENT</span>
+                <h3 class="service-title">Growth Strategy</h3>
+                <p class="service-desc">Bespoke investment roadmaps designed for long-term commercial credibility.</p>
+            </div>
+            <div class="service-item reveal">
+                <span class="service-num">03 / GLOBAL PRESENCE</span>
+                <h3 class="service-title">Studio Advisory</h3>
+                <p class="service-desc">Positioning boutique firms for high-trust international partnerships.</p>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-content reveal">
+                <div class="section-label" style="color: rgba(255,255,255,0.4)">The Studio</div>
+                <p class="about-text">We function as a graphite anchor for our clients—solid, enduring, and precise. Auralis removes the fear of the unknown by establishing rigid professional clarity.</p>
+            </div>
+            <div class="about-stats reveal">
+                <div class="stat-box">
+                    <span class="stat-val">12+</span>
+                    <span class="stat-label">Global Markets</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val">$2.4B</span>
+                    <span class="stat-label">Advisory Volume</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="clients reveal">
+            <div class="section-label">Selected Partners</div>
+            <div class="client-grid">
+                <span class="client-name">VANGUARD</span>
+                <span class="client-name">ETHOS</span>
+                <span class="client-name">KINETIC</span>
+                <span class="client-name">MERIDIAN</span>
+            </div>
+        </section>
+
+        <section id="contact" class="contact reveal">
+            <a href="mailto:hello@auralis.com" class="contact-cta">Start an<br>Engagement</a>
+            <div class="contact-info">
+                <span>London / Zurich / Tokyo</span>
+                <span>inquiries@auralis.studio</span>
+                <span>+44 20 7946 0124</span>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2024 Auralis Studio</span>
+            <span>All rights reserved / Private Practice</span>
+        </footer>
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

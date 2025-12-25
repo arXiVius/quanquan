@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOISE/CTRL — Creative Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --fg: #f0f0f0;
+            --accent: #d1ff00;
+            --signal-red: #ff3e00;
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Inter', sans-serif;
+            --gutter: 2rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans);
+            overflow-x: hidden;
+            line-height: 1.1;
+        }
+
+        /* MATERIALITY: GRAIN FILTER */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.06;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* SCANLINE EFFECT */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9998;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .header {
+            padding: var(--gutter);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo-mono {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--gutter);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-title {
+            font-size: 18vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.06em;
+            line-height: 0.8;
+            margin-bottom: -1vw;
+            position: relative;
+        }
+
+        .hero-title span {
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-title:hover span {
+            transform: skewX(-10deg) translateX(20px);
+            color: var(--accent);
+        }
+
+        .hero-meta {
+            font-family: var(--mono);
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--fg);
+            padding-top: 1rem;
+        }
+
+        /* MANIFESTO */
+        .manifesto {
+            padding: 15vw var(--gutter);
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        .manifesto-text {
+            grid-column: 5 / 13;
+            font-size: clamp(2rem, 5vw, 6rem);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .manifesto-label {
+            grid-column: 1 / 4;
+            font-family: var(--mono);
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        .italic-distort {
+            font-style: italic;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--fg);
+        }
+
+        /* SELECTED WORK - ABSTRACT */
+        .works {
+            padding: var(--gutter);
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        .work-grid {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-item {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            padding: 4rem 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s ease;
+        }
+
+        .work-item:hover {
+            background: var(--accent);
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .work-num {
+            font-family: var(--mono);
+            font-size: 1rem;
+        }
+
+        .work-title {
+            font-size: 6vw;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+
+        .work-category {
+            font-family: var(--mono);
+            align-self: center;
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 10vw var(--gutter);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-cta {
+            font-size: 12vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: color 0.3s;
+            text-decoration: none;
+            color: var(--fg);
+            line-height: 0.9;
+        }
+
+        .contact-cta:hover {
+            color: var(--accent);
+            -webkit-text-stroke: 2px var(--accent);
+        }
+
+        .footer {
+            padding: var(--gutter);
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* MOTION */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 1ch;
+            height: 1.2em;
+            background: var(--accent);
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 22vw; }
+            .manifesto-text { grid-column: 1 / 13; font-size: 3rem; }
+            .work-item { grid-template-columns: 1fr; gap: 1rem; }
+            .work-category { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <header class="header">
+        <div class="logo-mono">NOISE / CTRL [SYSTEM_v4.0]</div>
+        <div class="logo-mono">EST_2024 // GLOBAL</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="hero-title">
+                <span>NOISE</span>
+                <span style="padding-left: 20vw;">CTRL</span>
+            </h1>
+            <div class="hero-meta">
+                <div>(01) EXPERIMENTAL DIGITAL</div>
+                <div>(02) HIGH FIDELITY OUTPUT</div>
+                <div>(03) SIGNAL OVER LOAD</div>
+            </div>
+        </section>
+
+        <section class="manifesto">
+            <div class="manifesto-label">[ PHILOSOPHY ]</div>
+            <div class="manifesto-text">
+                WE OPERATE IN THE <span class="italic-distort">GAPS</span> BETWEEN DISCIPLINE. 
+                ABRASIVE BY DESIGN. <span class="italic-distort">EMOTIONAL</span> BY EXECUTION. 
+                WE DON'T CAPTURE ATTENTION; WE <span style="color: var(--accent)">DEMAND</span> IT.
+            </div>
+        </section>
+
+        <section class="works">
+            <div class="work-grid">
+                <a href="#" class="work-item">
+                    <div class="work-num">001</div>
+                    <div class="work-title">KINETIC_VOID</div>
+                    <div class="work-category">AUDIO/VISUAL</div>
+                </a>
+                <a href="#" class="work-item">
+                    <div class="work-num">002</div>
+                    <div class="work-title">RAW_DATA_LAKE</div>
+                    <div class="work-category">BRAND IDENTITY</div>
+                </a>
+                <a href="#" class="work-item">
+                    <div class="work-num">003</div>
+                    <div class="work-title">GHOST_GEOMETRY</div>
+                    <div class="work-category">INSTALLATION</div>
+                </a>
+                <a href="#" class="work-item">
+                    <div class="work-num">004</div>
+                    <div class="work-title">NEON_BRUTAL</div>
+                    <div class="work-category">WEB DESIGN</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div style="font-family: var(--mono); margin-bottom: 2rem;">[ READY_TO_DISTORT? ]</div>
+            <a href="mailto:hello@noise-ctrl.studio" class="contact-cta">CONNECT.</a>
+            <a href="#" class="contact-cta">INSTAGRAM.</a>
+            <a href="#" class="contact-cta">TWITTER/X.</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>© NOISE/CTRL ALL RIGHTS RESERVED</div>
+        <div>LATENCY: 14MS <span class="cursor-blink"></span></div>
+    </footer>
+
+    <script>
+        // Subtle Mouse Interaction for Signal Distortion
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            const title = document.querySelector('.hero-title');
+            title.style.textShadow = `${x * -0.5}px ${y * -0.5}px 0px rgba(209, 255, 0, 0.3), 
+                                      ${x * 0.5}px ${y * 0.5}px 0px rgba(255, 62, 0, 0.3)`;
+        });
+
+        // Entrance Reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.work-item, .manifesto-text').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(40px)";
+            el.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

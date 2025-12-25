@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sum.rov</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --basalt-dark: #0f0f0f;
+        --basalt-light: #e5e5e5;
+        --basalt-mid: #2a2a2a;
+        --basalt-accent: #404040;
+        --font-main: "Archivo", sans-serif;
+        --font-mono: "Space Mono", monospace;
+        --transition: cubic-bezier(0.19, 1, 0.22, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--basalt-light);
+        color: var(--basalt-dark);
+      }
+
+      body {
+        background-color: var(--basalt-dark);
+        color: var(--basalt-light);
+        font-family: var(--font-main);
+        line-height: 1.4;
+        overflow-x: hidden;
+        padding: 4vw;
+      }
+
+      /* Tectonic Grain Texture Overlay */
+      .noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.04;
+        filter: contrast(150%) brightness(100%);
+      }
+
+      /* Layout Structure */
+      main {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 10vh;
+        max-width: 900px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        animation: tectonicUp 1.2s var(--transition);
+      }
+
+      .hero p {
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 1.5vw, 1.2rem);
+        color: #888;
+        max-width: 500px;
+        animation: tectonicUp 1.4s var(--transition);
+      }
+
+      /* Work Section */
+      .work {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+      }
+
+      .section-label {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        color: var(--basalt-accent);
+        border-bottom: 1px solid var(--basalt-mid);
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .project {
+        position: relative;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--basalt-mid);
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
+        text-decoration: none;
+        color: inherit;
+        transition: padding 0.6s var(--transition);
+      }
+
+      .project:hover {
+        padding-left: 2rem;
+        border-bottom: 1px solid var(--basalt-light);
+      }
+
+      .project-title {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+
+      .project-subtitle {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: #888;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-link {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.4s var(--transition);
+      }
+
+      .project:hover .project-link {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* About & Contact */
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4rem;
+        margin-bottom: 10vh;
+      }
+
+      .about-text {
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        max-width: 600px;
+      }
+
+      .meta-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .availability {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .availability::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: #00ff41;
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+      }
+
+      .contact-link {
+        font-family: var(--font-mono);
+        font-size: 1.2rem;
+        color: var(--basalt-light);
+        text-decoration: none;
+        border-bottom: 1px solid var(--basalt-accent);
+        width: fit-content;
+        padding-bottom: 4px;
+        transition: border-color 0.3s ease;
+      }
+
+      .contact-link:hover {
+        border-color: var(--basalt-light);
+      }
+
+      /* Animations */
+      @keyframes tectonicUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s var(--transition);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Modal Styles */
+      #preview-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 15, 15, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 10000;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.4s var(--transition);
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      #preview-modal.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-content {
+        width: 100%;
+        max-width: 1200px;
+        height: 80vh;
+        background: var(--basalt-dark);
+        border: 1px solid var(--basalt-mid);
+        position: relative;
+        transform: translateY(20px);
+        transition: transform 0.6s var(--transition);
+        box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+      }
+
+      #preview-modal.active .modal-content {
+        transform: translateY(0);
+      }
+
+      #preview-frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: -3rem;
+        right: 0;
+        color: var(--basalt-light);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        letter-spacing: 0.1em;
+        padding: 0.5rem;
+        transition: opacity 0.3s ease;
+      }
+
+      .close-modal:hover {
+        opacity: 0.7;
+      }
+
+      /* Dual Link Styles */
+      .project-actions {
+        display: flex;
+        gap: 1.5rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.4s var(--transition);
+      }
+
+      .project:hover .project-actions {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .action-link {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--basalt-light);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+        transition: border-color 0.3s ease;
+      }
+
+      .action-link:hover {
+        border-color: var(--basalt-light);
+      }
+
+      @media (max-width: 768px) {
+        main {
+          gap: 6rem;
+        }
+        .project {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .project-link {
+          opacity: 1;
+          transform: none;
+          margin-top: 1rem;
+        }
+        .hero h1 {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="noise">
+      <filter id="grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.65"
+          numOctaves="3"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)" />
+    </svg>
+
+    <main>
+      <section class="hero">
+        <h1>Designer & developer building custom websites.</h1>
+        <p>Clean, editorial, or experimental — depending on the brand.</p>
+      </section>
+
+      <section class="work">
+        <div class="section-label reveal">Selected work</div>
+
+        <div class="project reveal">
+          <div>
+            <div class="project-subtitle">Boutique consulting website</div>
+            <div class="project-title">AURALIS</div>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="action-link" onclick="openPopup('auralis.html', event)">Popup</a>
+            <a href="auralis.html" class="action-link">Full View</a>
+          </div>
+        </div>
+
+        <div class="project reveal">
+          <div>
+            <div class="project-subtitle">
+              Editorial archive / publication platform
+            </div>
+            <div class="project-title">ATLAS</div>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="action-link" onclick="openPopup('atlas.html', event)">Popup</a>
+            <a href="atlas.html" class="action-link">Full View</a>
+          </div>
+        </div>
+
+        <div class="project reveal">
+          <div>
+            <div class="project-subtitle">
+              Experimental creative studio identity
+            </div>
+            <div class="project-title">NOISE / CTRL</div>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="action-link" onclick="openPopup('noise.html', event)">Popup</a>
+            <a href="noise.html" class="action-link">Full View</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-grid">
+        <section class="about reveal">
+          <div class="section-label">About</div>
+          <p class="about-text">
+            I design and build fast, custom websites with a strong visual
+            identity. I work directly with clients and keep the scope focused.
+          </p>
+        </section>
+
+        <section class="meta-info reveal">
+          <div>
+            <div class="section-label">Status</div>
+            <div class="availability">Available for freelance projects.</div>
+          </div>
+          <div>
+            <div class="section-label">Contact</div>
+            <a href="https://instagram.com/sum.rov" class="contact-link"
+              >Instagram: @sum.rov</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="preview-modal">
+      <div class="modal-content">
+        <div class="close-modal" onclick="closePopup()">[ Close Preview ]</div>
+        <iframe id="preview-frame" src=""></iframe>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('preview-modal');
+      const frame = document.getElementById('preview-frame');
+
+      function openPopup(url, event) {
+        if (event) event.preventDefault();
+        frame.src = url;
+        modal.style.display = 'flex';
+        setTimeout(() => {
+          modal.classList.add('active');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePopup() {
+        modal.classList.remove('active');
+        setTimeout(() => {
+          modal.style.display = 'none';
+          frame.src = '';
+        }, 400);
+        document.body.style.overflow = 'auto';
+      }
+
+      // Close on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closePopup();
+        }
+      });
+
+      // Close on click outside content
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closePopup();
+        }
+      });
+
+      const observerOptions = {
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
+```
